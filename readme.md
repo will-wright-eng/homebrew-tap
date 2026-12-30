@@ -3,8 +3,7 @@
 A personal Homebrew tap distributing six developer tools that each ship with a
 different, language-specific install path, plus a source build of the third-party
 [disktree](https://github.com/tobi/disktree) app. See [design-doc.md](docs/design-doc.md) for
-the formula design and the reasoning behind it, and
-[formula-readiness.md](docs/formula-readiness.md) for current status and open work.
+packaging notes, CI, and open work, and [docs/adr](docs/adr/) for the decisions behind them.
 
 ## Install
 
@@ -53,13 +52,13 @@ brew livecheck will-wright-eng/tap/<name>
 brew uninstall <name>
 ```
 
-Every formula builds from source, so nothing here downloads an unsigned binary and
-the macOS Gatekeeper deprecation that motivated this tap does not apply.
+Every formula builds from source, so the macOS Gatekeeper deprecation that motivated this
+tap does not apply; see [ADR 0001](docs/adr/0001-build-every-formula-from-source.md).
 
 ## References
 
-- [design-doc.md](docs/design-doc.md): formula design by language
-- [formula-readiness.md](docs/formula-readiness.md): status, tasks, and upstream checks
-- [disktree-formula-spec.md](docs/disktree-formula-spec.md): the `disktree` formula design
+- [design-doc.md](docs/design-doc.md): packaging notes by language, CI, maintenance, and open work
+- [ADR 0001](docs/adr/0001-build-every-formula-from-source.md): build every formula from source
+- [ADR 0002](docs/adr/0002-require-human-approval-for-formula-bumps.md): require human approval for formula bumps
 - [Homebrew discussion #6482](https://github.com/orgs/Homebrew/discussions/6482): the Gatekeeper/custom-tap thread
 - [Homebrew Taps documentation](https://docs.brew.sh/Taps)
