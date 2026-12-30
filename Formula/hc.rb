@@ -1,8 +1,8 @@
 class Hc < Formula
   desc "Hot/cold codebase analysis: git churn crossed with file complexity"
   homepage "https://github.com/will-wright-eng/hc"
-  url "https://github.com/will-wright-eng/hc/archive/refs/tags/v1.4.2.tar.gz"
-  sha256 "0de3c8babbb56f98adfe7d4648966eda0db34808ac5b145133c0250300345ab7"
+  url "https://github.com/will-wright-eng/hc/archive/refs/tags/v1.5.0.tar.gz"
+  sha256 "b3194b7372f97aa4d6b91377177ec067b898f35ecaa197c2fa65904ad41df9ab"
   license "GPL-3.0-or-later"
   head "https://github.com/will-wright-eng/hc.git", branch: "main"
 
