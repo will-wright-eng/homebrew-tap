@@ -38,7 +38,7 @@ pins with the latest upstream releases.
 
 - `audit.yml` runs `brew audit --strict`, `brew install --build-from-source`, and
   `brew test` for each formula changed by a push to `main` or a PR.
-- `livecheck.yml` runs `brew livecheck` monthly and opens a `livecheck/bump` PR for
+- `livecheck.yml` runs `brew livecheck` weekly and opens a `livecheck/bump` PR for
   any formula behind upstream.
 - Dependabot keeps the SHA-pinned actions current.
 

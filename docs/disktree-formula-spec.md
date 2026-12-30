@@ -148,7 +148,7 @@ Then check by hand:
 
 ## Release updates
 
-Upstream tags often (v0.9.0 to v0.10.1 within days). The tap's existing `livecheck.yml` covers `disktree` without changes: on the 1st of each month it runs `brew livecheck`, `bump_formula.py` rewrites the archive `url` and `sha256`, and a `chore(disktree): bump disktree to <version>` PR opens and is audited by `audit.yml`. To pick up a release sooner, dispatch it by hand:
+Upstream tags often (v0.9.0 to v0.10.1 within days). The tap's existing `livecheck.yml` covers `disktree` without changes: every Monday it runs `brew livecheck`, `bump_formula.py` rewrites the archive `url` and `sha256`, and a `chore(disktree): bump disktree to <version>` PR opens and is audited by `audit.yml`. To pick up a release sooner, dispatch it by hand:
 
 ```bash
 gh workflow run livecheck.yml

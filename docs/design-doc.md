@@ -500,7 +500,7 @@ explicit three steps above are easier to reason about for a personal tap.
 
 ## CI: Livecheck
 
-`livecheck.yml` runs at 14:00 UTC on the 1st of each month, and on manual dispatch:
+`livecheck.yml` runs at 14:00 UTC every Monday, and on manual dispatch:
 
 1. `brew livecheck --tap will-wright-eng/tap --json` writes every formula's current
    and latest version. A livecheck error does not stop the run; the bump script reports
@@ -589,7 +589,7 @@ from the repository name `homebrew-tap`.
 ## Maintenance
 
 When a new version of a tool is released, `livecheck.yml` opens the bump PR on its next
-monthly run (or on manual dispatch). To bump by hand instead:
+weekly run (or on manual dispatch). To bump by hand instead:
 
 1. Update `url` to the new tag or sdist.
 2. Recompute the checksum: `curl -sL <url> | shasum -a 256`.

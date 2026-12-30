@@ -50,7 +50,7 @@ A formula is **valid** when:
 | Workflow | Trigger | State |
 | -------- | ------- | ----- |
 | `audit.yml` | push to `main` or PR touching `Formula/**` (changed formulae only), manual dispatch | All seven pass on `main` |
-| `livecheck.yml` | 1st of each month 14:00 UTC, manual dispatch | Bumps and pushes `livecheck/bump`, then fails at PR creation until T6.1 |
+| `livecheck.yml` | Mondays 14:00 UTC, manual dispatch | Bumps and pushes `livecheck/bump`, then fails at PR creation until T6.1 |
 
 `livecheck.yml` runs `brew livecheck --tap will-wright-eng/tap --json`, then
 `.github/scripts/bump_formula.py` rewrites `url` and `sha256` for each outdated formula
