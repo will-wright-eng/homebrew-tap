@@ -1,6 +1,6 @@
 # homebrew-tap
 
-A personal Homebrew tap distributing six developer tools that each ship with a
+A personal Homebrew tap distributing nine developer tools that each ship with a
 different, language-specific install path, plus a source build of the third-party
 [disktree](https://github.com/tobi/disktree) app. See [design-doc.md](docs/design-doc.md) for
 packaging notes, CI, and open work, and [docs/adr](docs/adr/) for the decisions behind them.
@@ -9,7 +9,7 @@ packaging notes, CI, and open work, and [docs/adr](docs/adr/) for the decisions 
 
 ```bash
 brew tap will-wright-eng/tap
-brew install disktree g3 hc loch mdcsv mgmt sosig
+brew install disktree g3 hc loch mdcsv mgmt pinax rhapsode sonoxide sosig
 ```
 
 Or without tapping first:
@@ -28,6 +28,9 @@ brew install will-wright-eng/tap/hc
 | `loch` | Per-commit LOC history via gix and tokei, without a working tree | [will-wright-eng/loch](https://github.com/will-wright-eng/loch) |
 | `mdcsv` | Convert between markdown tables and CSV | [will-wright-eng/mdcsv](https://github.com/will-wright-eng/mdcsv) |
 | `mgmt` | Command-line interface to search and manage media assets in S3 | [will-wright-eng/media-mgmt-cli](https://github.com/will-wright-eng/media-mgmt-cli) |
+| `pinax` | Terminal board of your GitHub repos and the PRs awaiting your review (macOS) | [will-wright-eng/pinax](https://github.com/will-wright-eng/pinax) |
+| `rhapsode` | Local ledger of projects and the progress agents report on them (`rhap` CLI + server) | [will-wright-eng/rhapsode](https://github.com/will-wright-eng/rhapsode) |
+| `sonoxide` | Inspect audio devices, defaults and per-process activity (macOS app + CLI) | [will-wright-eng/sonoxide](https://github.com/will-wright-eng/sonoxide) |
 | `sosig` | Analyze GitHub repositories and calculate social-signal metrics | [will-wright-eng/social-signals](https://github.com/will-wright-eng/social-signals) |
 
 Each formula pins a release; `brew livecheck --tap will-wright-eng/tap` compares those

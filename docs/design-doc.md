@@ -18,7 +18,7 @@ All formulas build from source; see
 [ADR 0001](adr/0001-build-every-formula-from-source.md). Formulas built from a GitHub tag
 have a `head` stanza. The Python ones don't, because their `url` is a PyPI sdist.
 
-### Go: `g3`, `hc`, `mdcsv`
+### Go: `g3`, `hc`, `mdcsv`, `rhapsode`
 
 - `std_go_args(ldflags: :goreleaser)` stamps `main.version`, `main.commit`, `main.date`,
   and `main.builtBy`. Variables a program doesn't declare are silently skipped.
@@ -28,13 +28,22 @@ have a `head` stanza. The Python ones don't, because their `url` is a PyPI sdist
   builds only `./cmd/g3`.
 - `g3` has no `--help`: usage goes to stderr with exit status 2. `shell_output` expects
   0 by default, so the test passes the status explicitly.
+- `rhapsode` ships two binaries, `rhap` and `rhapsode-server`, and runs the server with
+  `brew services`. Upstream's `make install` starts its own LaunchAgent on the same port,
+  so run `make uninstall` in that checkout before switching to the Homebrew service.
+- `rhapsode`'s agent integrations install from an upstream checkout, not the formula.
 
-### Rust: `loch`
+### Rust: `loch`, `pinax`, `sonoxide`
 
 - `std_cargo_args` passes `--locked`, so upstream must commit `Cargo.lock`.
 - Homebrew's `rust` must satisfy `rust-version` in upstream's `Cargo.toml`.
 - The crates.io name `loch` belongs to an unrelated crate. That doesn't affect this
   formula, which builds from the GitHub tag.
+- `pinax agent install` writes a LaunchAgent that `brew uninstall` doesn't remove, hence
+  the caveat.
+- `sonoxide` also builds `Sonoxide.app` through upstream's `make app`. Its `fetch` method
+  downloads the crates, and the build and test run without network access.
+- `sonoxide` needs macOS 14.2, but `depends_on macos: :sonoma` also admits 14.0 and 14.1.
 
 ### Python: `mgmt`, `sosig`
 
@@ -141,8 +150,11 @@ Two errors to expect:
 
 ## Open Work
 
-Last checked 2026-12-29.
+Last checked 2026-12-30.
 
+- [ ] **Release `rhapsode` v0.1.0 and make it public,** then replace the all-zero `sha256`
+      in its formula. Installs fail until then.
+- [ ] **Make `pinax` public.** Its archive URL returns 404 until then.
 - [ ] **Bump `mgmt`.** Releases after 0.11.0 depend on `botocore[crt]`, which pulls in the
       compiled `awscrt` package. Expect the livecheck PR to fail until
       `depends_on "cmake" => :build` is added.
