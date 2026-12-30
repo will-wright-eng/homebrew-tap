@@ -1,8 +1,8 @@
 class Disktree < Formula
   desc "Treemap for finding and removing what fills your disk"
   homepage "https://github.com/tobi/disktree"
-  url "https://github.com/tobi/disktree/archive/refs/tags/v0.11.0.tar.gz"
-  sha256 "b7a3c173dd7e95f5258eaddb146dd8503e97c171e5318baa9962eabf8ee64913"
+  url "https://github.com/tobi/disktree/archive/refs/tags/v1.6.0.tar.gz"
+  sha256 "65f95e838862aea43b8595c6ace9cef4681b633e2fd98aed34fea46d8863ec51"
   license "MIT"
   head "https://github.com/tobi/disktree.git", branch: "main"
 
