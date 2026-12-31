@@ -2,7 +2,7 @@ class Rhapsode < Formula
   desc "Local ledger of projects and the progress agents report on them"
   homepage "https://github.com/will-wright-eng/rhapsode"
   url "https://github.com/will-wright-eng/rhapsode/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "0000000000000000000000000000000000000000000000000000000000000000"
+  sha256 "103cb7c02eb99d86b9d84fd07d3620fdcb20749c2fce3e1bc13293e41f5e2fc7"
   license "GPL-3.0-or-later"
   head "https://github.com/will-wright-eng/rhapsode.git", branch: "main"
 
