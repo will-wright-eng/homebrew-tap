@@ -8,9 +8,6 @@ on:
       - ".github/workflows/audit.yml"
   pull_request:
     types: [opened, synchronize, reopened]
-    paths:
-      - "Formula/**"
-      - ".github/workflows/audit.yml"
   workflow_dispatch:
     inputs:
       formulae:
@@ -89,3 +86,19 @@ jobs:
 
       - name: Test
         run: brew test "$FORMULA"
+
+  # Required status check on main. Without always(), a failed audit would skip this
+  # job, and GitHub counts a skipped required check as passing.
+  audit-gate:
+    needs: [select, audit]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check audit results
+        env:
+          SELECT: ${{ needs.select.result }}
+          AUDIT: ${{ needs.audit.result }}
+        run: |
+          echo "select: $SELECT, audit: $AUDIT"
+          [ "$SELECT" = success ] && { [ "$AUDIT" = success ] || [ "$AUDIT" = skipped ]; }

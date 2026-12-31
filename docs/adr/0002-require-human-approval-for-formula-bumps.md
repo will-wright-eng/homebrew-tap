@@ -8,7 +8,10 @@ reviews the PR.
 
 ## Consequences
 
-- `audit.yml` is not a required status check. It is path-filtered, so requiring it would
-  block every PR that leaves `Formula/` alone. Reviewers must confirm it passed.
-- Admins can bypass the approval rule, so for the maintainer this is a convention, not
-  an enforced control.
+- `audit-gate` in `audit.yml` is the required status check. The per-formula `audit` jobs
+  can't be, because their names vary by PR. The workflow runs on every PR so the gate
+  always reports, and PRs that change no formula skip the macOS builds.
+- A passing gate doesn't replace the approval: it shows that a release builds, not that
+  it is trustworthy.
+- Admins can bypass both rules, so for the maintainer they are a convention, not an
+  enforced control.
