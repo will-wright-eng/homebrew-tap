@@ -1,8 +1,8 @@
 class Pinax < Formula
   desc "Terminal board of your GitHub repos and the PRs awaiting your review"
   homepage "https://github.com/will-wright-eng/pinax"
-  url "https://github.com/will-wright-eng/pinax/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "e66a91cedc253edee0eda34d6800a32a86d40064532dbeb27a28df325dc6db18"
+  url "https://github.com/will-wright-eng/pinax/archive/refs/tags/v0.2.0.tar.gz"
+  sha256 "30e8fd4c114ac5b065f0d1e32e7cacfe4703b7c15e027ad7178a2c6108bc191b"
   license "GPL-3.0-or-later"
   head "https://github.com/will-wright-eng/pinax.git", branch: "main"
 
